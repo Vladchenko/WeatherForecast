@@ -6,7 +6,7 @@ import io.github.vladchenko.weatherforecast.feature.aiweathersummary.data.models
  * Interface for working with local storage of AI weather forecast results.
  * Provides methods for saving and retrieving AI analysis.
  */
-interface AISummaryLocalDataSource {
+interface WeatherSummaryLocalDataSource {
 
     /**
      * Fetches the saved AI response for the specified city.

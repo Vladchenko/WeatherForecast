@@ -13,8 +13,8 @@ import io.github.vladchenko.weatherforecast.core.di.WeatherSummaryRetrofit
 import io.github.vladchenko.weatherforecast.core.utils.dispatchers.CoroutineDispatchers
 import io.github.vladchenko.weatherforecast.feature.aiweathersummary.data.api.WeatherSummaryApiService
 import io.github.vladchenko.weatherforecast.feature.aiweathersummary.data.datasource.local.AISummaryDAO
-import io.github.vladchenko.weatherforecast.feature.aiweathersummary.data.datasource.local.AISummaryLocalDataSource
-import io.github.vladchenko.weatherforecast.feature.aiweathersummary.data.datasource.local.AISummaryLocalDataSourceImpl
+import io.github.vladchenko.weatherforecast.feature.aiweathersummary.data.datasource.local.WeatherSummaryLocalDataSource
+import io.github.vladchenko.weatherforecast.feature.aiweathersummary.data.datasource.local.WeatherSummaryLocalDataSourceImpl
 import io.github.vladchenko.weatherforecast.feature.aiweathersummary.data.datasource.remote.WeatherSummaryRemoteDataSource
 import io.github.vladchenko.weatherforecast.feature.aiweathersummary.data.datasource.remote.WeatherSummaryRemoteDataSourceImpl
 import io.github.vladchenko.weatherforecast.feature.aiweathersummary.data.mapper.DataErrorToSummaryErrorMapper
@@ -54,8 +54,8 @@ class WeatherSummaryModule {
 
     @Singleton
     @Provides
-    fun provideAiLocalDataSource(dao: AISummaryDAO): AISummaryLocalDataSource {
-        return AISummaryLocalDataSourceImpl(dao)
+    fun provideAiLocalDataSource(dao: AISummaryDAO): WeatherSummaryLocalDataSource {
+        return WeatherSummaryLocalDataSourceImpl(dao)
     }
 
     @Singleton
@@ -103,7 +103,7 @@ class WeatherSummaryModule {
     @Provides
     fun provideWeatherSummaryRepository(
         markdownParser: MarkdownParser,
-        localDataSource: AISummaryLocalDataSource,
+        localDataSource: WeatherSummaryLocalDataSource,
         errorMapper: DataErrorToSummaryErrorMapper,
         coroutineDispatchers: CoroutineDispatchers,
         remoteDataSource: WeatherSummaryRemoteDataSource

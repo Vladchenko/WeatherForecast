@@ -11,4 +11,14 @@ sealed interface MarkdownSegment {
     data class OrderedList(val items: List<String>) : MarkdownSegment
     data class CodeBlock(val content: String) : MarkdownSegment
     data object Divider : MarkdownSegment
+
+    data class Table(
+        val header: List<String>,
+        val rows: List<List<String>>,
+        val columnAlignments: List<TableAlignment> = emptyList()
+    ) : MarkdownSegment
+
+    enum class TableAlignment {
+        Left, Right, Center
+    }
 }

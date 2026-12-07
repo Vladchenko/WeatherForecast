@@ -3,14 +3,14 @@ package io.github.vladchenko.weatherforecast.feature.aiweathersummary.data.datas
 import io.github.vladchenko.weatherforecast.feature.aiweathersummary.data.models.CachedWeatherSummary
 
 /**
- * Implementation of [AISummaryLocalDataSource] for working with the local database.
+ * Implementation of [WeatherSummaryLocalDataSource] for working with the local database.
  * Uses Room DAO for saving and retrieving AI weather forecast results.
  *
  * @param dao Data Access Object for accessing AI summary database.
  */
-class AISummaryLocalDataSourceImpl(
+class WeatherSummaryLocalDataSourceImpl(
     private val dao: AISummaryDAO,
-) : AISummaryLocalDataSource {
+) : WeatherSummaryLocalDataSource {
 
     /**
      * Fetches the saved AI response for the specified city from the database.

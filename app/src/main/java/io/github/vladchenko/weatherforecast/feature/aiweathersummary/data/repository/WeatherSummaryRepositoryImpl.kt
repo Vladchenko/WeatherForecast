@@ -4,7 +4,7 @@ import io.github.vladchenko.weatherforecast.core.data.mapper.MarkdownParser
 import io.github.vladchenko.weatherforecast.core.data.model.DataError
 import io.github.vladchenko.weatherforecast.core.data.model.DataResult
 import io.github.vladchenko.weatherforecast.core.utils.dispatchers.CoroutineDispatchers
-import io.github.vladchenko.weatherforecast.feature.aiweathersummary.data.datasource.local.AISummaryLocalDataSource
+import io.github.vladchenko.weatherforecast.feature.aiweathersummary.data.datasource.local.WeatherSummaryLocalDataSource
 import io.github.vladchenko.weatherforecast.feature.aiweathersummary.data.datasource.remote.WeatherSummaryRemoteDataSource
 import io.github.vladchenko.weatherforecast.feature.aiweathersummary.data.mapper.DataErrorToSummaryErrorMapper
 import io.github.vladchenko.weatherforecast.feature.aiweathersummary.data.models.AISummaryRequest
@@ -28,7 +28,7 @@ import kotlinx.coroutines.withContext
  */
 class WeatherSummaryRepositoryImpl(
     private val markdownParser: MarkdownParser,
-    private val localDataSource: AISummaryLocalDataSource,
+    private val localDataSource: WeatherSummaryLocalDataSource,
     private val errorMapper: DataErrorToSummaryErrorMapper,
     private val coroutineDispatchers: CoroutineDispatchers,
     private val remoteDataSource: WeatherSummaryRemoteDataSource,
