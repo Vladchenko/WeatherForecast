@@ -43,10 +43,10 @@ import io.github.vladchenko.weatherforecast.R
 import io.github.vladchenko.weatherforecast.core.domain.model.TemperatureUnit
 import io.github.vladchenko.weatherforecast.core.preferences.PreferencesManager
 import io.github.vladchenko.weatherforecast.core.presentation.models.AppBarUiState
-import io.github.vladchenko.weatherforecast.core.ui.component.BackgroundImage
 import io.github.vladchenko.weatherforecast.core.ui.status.TextType
 import io.github.vladchenko.weatherforecast.core.ui.utils.UiUtils.rememberResolvedColorAttr
 import io.github.vladchenko.weatherforecast.core.ui.utils.UiUtils.toToolbarSubtitleFontSize
+import io.github.vladchenko.weatherforecast.core.ui.utils.UiUtils.weatherBackgroundBrush
 import io.github.vladchenko.weatherforecast.feature.aiweathersummary.domain.models.AiModel
 
 /**
@@ -116,9 +116,9 @@ fun SettingsLayout(
             )
         },
         content = { innerPadding ->
-            BackgroundImage()
             Box(
                 modifier = Modifier
+                    .background(brush = weatherBackgroundBrush())
                     .fillMaxSize()
                     .padding(innerPadding)
             ) {
@@ -134,6 +134,7 @@ fun SettingsLayout(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         SettingsDropdownMenu(
+                            modifier = Modifier.width(180.dp),
                             textFieldLabel = stringResource(R.string.choose_unit),
                             selectedItem = temperatureUnit.name,
                             itemsNamesList = TemperatureUnit.entries.map { it.name },
@@ -154,6 +155,7 @@ fun SettingsLayout(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         SettingsDropdownMenu(
+                            modifier = Modifier.width(220.dp),
                             textFieldLabel = stringResource(R.string.choose_ai_model),
                             selectedItem = aiModel.displayName,
                             itemsNamesList = AiModel.all.map { it.displayName },
@@ -182,6 +184,7 @@ fun SettingsLayout(
 @ExperimentalMaterial3Api
 @Composable
 fun SettingsDropdownMenu(
+    modifier: Modifier = Modifier,
     selectedItem: String,
     textFieldLabel: String,
     itemsNamesList: List<String>,
@@ -190,9 +193,7 @@ fun SettingsDropdownMenu(
     var expanded by remember { mutableStateOf(false) }
 
     ExposedDropdownMenuBox(
-        modifier = Modifier
-            .background(Color.Transparent)
-            .width(180.dp),
+        modifier = modifier,
         expanded = expanded,
         onExpandedChange = { expanded = it }
     ) {
@@ -224,13 +225,15 @@ fun SettingsDropdownMenu(
         )
 
         ExposedDropdownMenu(
+            modifier = Modifier
+                .background(color = MaterialTheme.colorScheme.surface.copy(alpha = 0.7f))
+                .border(1.dp, MaterialTheme.colorScheme.onSurface),
             tonalElevation = 0.dp,
             shadowElevation = 0.dp,
             border = null,
             expanded = expanded,
             containerColor = Color.Transparent,
             onDismissRequest = { expanded = false },
-            modifier = Modifier.border(1.dp, MaterialTheme.colorScheme.onSurface)
         ) {
             itemsNamesList.forEach { selectionOption ->
                 DropdownMenuItem(

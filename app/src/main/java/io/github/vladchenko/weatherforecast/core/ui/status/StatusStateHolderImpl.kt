@@ -41,7 +41,7 @@ class StatusStateHolderImpl() : StatusStateHolder {
         _statusStateFlow.tryEmit(
             StatusData(
                 message = TextType.ResId(stringId, args),
-                messageColorAttr = R.attr.colorInfo
+                messageColorAttr = com.google.android.material.R.attr.colorOnSurface
             )
         )
     }

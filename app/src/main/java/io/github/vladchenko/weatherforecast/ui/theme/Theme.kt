@@ -11,16 +11,16 @@ import androidx.compose.ui.graphics.Color
  * Core color definitions for the Weather Forecast app.
  *
  * Defines:
- * - [MainTextLight], [MainTextDark]: primary text colors (not used directly in onSurface due to intentional override)
+ * - [MainTextLight], [MainTextDark]: primary text colors for light and dark themes
  * - [PrimaryColor]: consistent brand accent across themes
  * - [BackgroundLight], [BackgroundDark]: theme-specific background colors
  *
- * Notably, [LightColorScheme] and [DarkColorScheme] intentionally set [onSurface] to [MainTextDark]
- * instead of a dimmer shade — to ensure high-contrast text on all surfaces.
+ * [LightColorScheme] sets [onSurface] to [MainTextLight] (dark text) for readability on light surfaces.
+ * [DarkColorScheme] sets [onSurface] to [MainTextDark] (white text) for readability on dark surfaces.
  *
  * Use [WeatherForecastTheme] to apply theming in your Composables.
  */
-val MainTextLight = Color(0xFF333333)
+val MainTextLight = Color(0xFF121212)
 val MainTextDark = Color(0xFFFFFFFF)
 val PrimaryColor = Color(0xFF6200EE)
 val BackgroundLight = Color(0xFFFFFFFF)
@@ -29,18 +29,18 @@ val BackgroundDark = Color(0xFF121212)
 /**
  * Light color palette.
  *
- * Sets [onSurface] to [MainTextDark] (pure white) to maximize contrast.
+ * Sets [onSurface] to [MainTextLight] for dark text on light backgrounds.
  */
 val LightColorScheme = lightColorScheme(
     primary = PrimaryColor,
-    onSurface = MainTextDark,
+    onSurface = MainTextLight,
     background = BackgroundLight,
 )
 
 /**
  * Dark color palette.
  *
- * Sets [onSurface] to [MainTextDark] (pure white) — same as light theme — for consistent typography.
+ * Sets [onSurface] to [MainTextDark] for white text on dark backgrounds.
  */
 val DarkColorScheme = darkColorScheme(
     primary = PrimaryColor,

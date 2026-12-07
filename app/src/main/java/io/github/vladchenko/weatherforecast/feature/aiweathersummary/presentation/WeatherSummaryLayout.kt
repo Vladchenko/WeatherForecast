@@ -50,7 +50,6 @@ import androidx.compose.ui.unit.sp
 import io.github.vladchenko.weatherforecast.R
 import io.github.vladchenko.weatherforecast.core.domain.model.MarkdownSegment
 import io.github.vladchenko.weatherforecast.core.presentation.models.AppBarUiState
-import io.github.vladchenko.weatherforecast.core.ui.component.BackgroundImage
 import io.github.vladchenko.weatherforecast.core.ui.component.MarkdownText
 import io.github.vladchenko.weatherforecast.core.ui.component.ShimmerDefaults
 import io.github.vladchenko.weatherforecast.core.ui.component.SkeletonLoader
@@ -58,6 +57,7 @@ import io.github.vladchenko.weatherforecast.core.ui.constants.SubtitleSize
 import io.github.vladchenko.weatherforecast.core.ui.status.TextType
 import io.github.vladchenko.weatherforecast.core.ui.utils.UiUtils.rememberResolvedColorAttr
 import io.github.vladchenko.weatherforecast.core.ui.utils.UiUtils.toToolbarSubtitleFontSize
+import io.github.vladchenko.weatherforecast.core.ui.utils.UiUtils.weatherBackgroundBrush
 import io.github.vladchenko.weatherforecast.ui.theme.WeatherForecastTheme
 import java.time.Instant
 import java.time.ZoneId
@@ -98,7 +98,6 @@ fun WeatherSummaryLayout(
                         Text(
                             modifier = Modifier.padding(top = 4.dp),
                             text = stringResource(appBarUiState.titleResId),
-                            color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
                             text = when (appBarUiState.subtitle) {
@@ -124,7 +123,6 @@ fun WeatherSummaryLayout(
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
                             "backIcon",
-                            tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
                 },
@@ -134,9 +132,9 @@ fun WeatherSummaryLayout(
             )
         },
         content = { innerPadding ->
-            BackgroundImage()
             Column(
                 modifier = Modifier
+                    .background(brush = weatherBackgroundBrush())
                     .padding(
                         PaddingValues(
                             start = innerPadding.calculateStartPadding(
@@ -171,10 +169,11 @@ fun WeatherSummaryLayout(
                         is WeatherSummaryUiState.Loading -> {
                             SkeletonLoader(
                                 modifier = Modifier
+                                    .fillMaxSize()
                                     .padding(16.dp),
                                 shimmerColors = ShimmerDefaults.colors(
-                                    baseColor = Color.White.copy(alpha = 0.03f),
-                                    highlightColor = Color.White.copy(alpha = 0.35f),
+                                    baseColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.03f),
+                                    highlightColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f),
                                     durationMs = 2000,
                                 )
                             )
@@ -255,7 +254,7 @@ private fun Summary(
                 bottom = 16.dp
             )
             .background(
-                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.35f),
+                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.25f),
                 shape = RoundedCornerShape(16.dp)
             )
             .padding(12.dp),
@@ -264,7 +263,6 @@ private fun Summary(
         Text(
             text = title,
             style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onSurface
         )
         Spacer(modifier = Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -272,7 +270,7 @@ private fun Summary(
                 contentPadding = PaddingValues(horizontal = 8.dp),
                 colors = ButtonDefaults.outlinedButtonColors(
                     containerColor = MaterialTheme.colorScheme.surface.copy(
-                        alpha = 0.15f
+                        alpha = 0.25f
                     ),
                     contentColor = MaterialTheme.colorScheme.onSurface
                 ),
@@ -289,7 +287,7 @@ private fun Summary(
                 contentPadding = PaddingValues(horizontal = 8.dp),
                 colors = ButtonDefaults.outlinedButtonColors(
                     containerColor = MaterialTheme.colorScheme.surface.copy(
-                        alpha = 0.15f
+                        alpha = 0.25f
                     ),
                     contentColor = MaterialTheme.colorScheme.onSurface
                 ),
@@ -307,7 +305,7 @@ private fun Summary(
                 contentPadding = PaddingValues(horizontal = 8.dp),
                 colors = ButtonDefaults.outlinedButtonColors(
                     containerColor = MaterialTheme.colorScheme.surface.copy(
-                        alpha = 0.15f
+                        alpha = 0.25f
                     ),
                     contentColor = MaterialTheme.colorScheme.onSurface
                 ),
@@ -337,43 +335,34 @@ private fun Summary(
 
 @Preview(
     name = "Loading State",
-    uiMode = android.content.res.Configuration.UI_MODE_NIGHT_NO
 )
 @Composable
 private fun WeatherSummaryLoadingPreview() {
-    WeatherForecastTheme(darkTheme = true) {
         WeatherSummaryLayout(
             onShare = {},
             onRefresh = {},
             onNavigateUp = {},
             appBarUiState = AppBarUiState(
                 titleResId = R.string.app_name,
-                titleColorAttr = R.attr.colorInfo,
                 subtitleSize = SubtitleSize.Small,
-                subtitleColorAttr = R.attr.colorInfo,
                 subtitle = TextType.Text("Loading forecast for New York")
             ),
             weatherSummaryUiState = WeatherSummaryUiState.Loading
         )
-    }
 }
 
 @Preview(
     name = "Remote State",
-    uiMode = android.content.res.Configuration.UI_MODE_NIGHT_NO
 )
 @Composable
 private fun WeatherSummaryRemotePreview() {
-    WeatherForecastTheme(darkTheme = true) {
         WeatherSummaryLayout(
             onShare = {},
             onRefresh = {},
             onNavigateUp = {},
             appBarUiState = AppBarUiState(
                 titleResId = R.string.app_name,
-                titleColorAttr = R.attr.colorInfo,
                 subtitleSize = SubtitleSize.Small,
-                subtitleColorAttr = R.attr.colorInfo,
                 subtitle = TextType.Text("Forecast for New York loaded")
             ),
             weatherSummaryUiState = WeatherSummaryUiState.Remote(
@@ -387,7 +376,6 @@ private fun WeatherSummaryRemotePreview() {
                 llm = "Gemma 4 31B"
             )
         )
-    }
 }
 
 @Preview(
@@ -403,9 +391,7 @@ private fun WeatherSummaryLocalPreview() {
             onNavigateUp = {},
             appBarUiState = AppBarUiState(
                 titleResId = R.string.app_name,
-                titleColorAttr = R.attr.colorInfo,
                 subtitleSize = SubtitleSize.Small,
-                subtitleColorAttr = R.attr.colorInfo,
                 subtitle = TextType.Text("Outdated forecast for New York")
             ),
             weatherSummaryUiState = WeatherSummaryUiState.Local(
@@ -435,9 +421,7 @@ private fun WeatherSummaryErrorPreview() {
             onNavigateUp = {},
             appBarUiState = AppBarUiState(
                 titleResId = R.string.app_name,
-                titleColorAttr = R.attr.colorInfo,
                 subtitle = TextType.Text("Failed to load forecast for New York"),
-                subtitleColorAttr = R.attr.colorInfo,
                 subtitleSize = SubtitleSize.Small
             ),
             weatherSummaryUiState = WeatherSummaryUiState.Error(

@@ -23,5 +23,10 @@
     <color name="commonBorderColor">#000000</color>
     <color name="colorBackground">#FFFF5500</color>
     <color name="colorPaint">#FFFFEB3B</color>
+
+    <color name="colorSkyLight">#83DBF8</color>
+    <color name="colorSkyDark">#1D2535</color>
+    <color name="colorGroundLight">#F3D8CA</color>
+    <color name="colorGroundDark">#2D241B</color>
 </resources>
 

@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import io.github.vladchenko.weatherforecast.core.domain.model.CityModel
 import io.github.vladchenko.weatherforecast.core.ui.state.WeatherUiState
@@ -23,7 +22,6 @@ import kotlinx.collections.immutable.ImmutableList
  * @param cityMask The current city mask to search for
  * @param queryLabel The label text displayed in the search field
  * @param modifier The modifier to be applied to the container
- * @param mainContentColor The primary UI color used for styling
  * @param onRecentsDelete Callback invoked when the user requests deletion of all recent cities
  * @param onCitySelected Callback for handling city selection event
  * @param recentCities The current recent cities data, wrapped in [WeatherUiState]
@@ -35,7 +33,6 @@ fun AddressEdit(
     cityMask: String,
     queryLabel: String,
     modifier: Modifier,
-    mainContentColor: Color,
     onRecentsDelete: () -> Unit,
     onCitySelected: (CityModel) -> Unit,
     recentCities: WeatherUiState<RecentCities>?,
@@ -48,7 +45,6 @@ fun AddressEdit(
             useOutlined = true,
             queryLabel = queryLabel,
             modifier = Modifier.fillMaxWidth(),
-            mainContentColor = mainContentColor,
             onQueryChanged = { updatedCityMask ->
                 if (updatedCityMask.isNotBlank()) {
                     onCitySelectionEvent(CitySelectionEvent.UpdateQuery(updatedCityMask))

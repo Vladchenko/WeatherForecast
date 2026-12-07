@@ -69,7 +69,14 @@
     <string name="go_to_settings">Settings</string>
 
     <!-- AI Weather Summary -->
-    <string name="ai_system_prompt">You are an experienced meteorology assistant. Analyze the provided weather data and give practical recommendations to the user. Reply in Russian. Provide a brief overview of current weather, forecasts for the next hours, and practical advice: what to wear, whether to carry an umbrella, when it is best to be outdoors, etc.</string>
+    <string name="ai_system_prompt">You are an experienced meteorology assistant. Analyze the provided weather data and give practical recommendations to the user. Reply in Russian. Provide a brief overview of current weather, forecasts for the next hours, and practical advice: what to wear, whether to carry an umbrella, when it is best to be outdoors, etc.
+
+IMPORTANT: When presenting hourly forecast data, use a markdown table format with the following structure:
+| Time | Temperature | Wind | Conditions |
+|------|-------------|------|------------|
+| 00:00 | -8 °C | 2 м/с | пасмурно |
+
+Use proper markdown table syntax with separator row (|---|---|) between header and data. Do NOT use pipes (|) as visual separators outside of markdown tables.</string>
     <string name="ai_current_weather_title">== CURRENT WEATHER ==</string>
     <string name="ai_hourly_forecast_title">== HOURLY FORECAST ==</string>
     <string name="ai_data_unavailable">Data unavailable</string>

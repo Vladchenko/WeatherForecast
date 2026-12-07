@@ -3,7 +3,7 @@ package io.github.vladchenko.weatherforecast.core.presentation.models
 import androidx.annotation.AttrRes
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
-import io.github.vladchenko.weatherforecast.R
+import com.google.android.material.R
 import io.github.vladchenko.weatherforecast.core.ui.constants.SubtitleSize
 import io.github.vladchenko.weatherforecast.core.ui.status.TextType
 
@@ -24,8 +24,8 @@ data class AppBarUiState(
     @param:StringRes val titleResId: Int = -1,
     val subtitle: TextType = TextType.Text(""),
     val subtitleSize: SubtitleSize = SubtitleSize.Normal,
-    @param:AttrRes val titleColorAttr: Int = R.attr.colorInfo,
-    @param:AttrRes val subtitleColorAttr: Int = R.attr.colorInfo,
+    @param:AttrRes val titleColorAttr: Int = R.attr.colorOnSurface,
+    @param:AttrRes val subtitleColorAttr: Int = R.attr.colorOnSurface,
     val isVisible: Boolean = true,
     val actionsVisible: Boolean = true,
     val navigationIconVisible: Boolean = true

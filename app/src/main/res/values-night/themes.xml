@@ -20,6 +20,8 @@
 
         <!-- Customize your theme here. -->
         <item name="colorMainText">@color/colorWhite</item>
-        <item name="android:background">@color/skyColor</item>
+
+        <item name="colorSky">@color/colorSkyDark</item>
+        <item name="colorGround">@color/colorGroundDark</item>
     </style>
 </resources>

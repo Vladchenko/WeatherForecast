@@ -38,8 +38,7 @@ fun SkeletonLoader(
 ) {
     val shimmerBrush = rememberShimmerBrush(shimmerColors = shimmerColors)
     ShimmerBox(
-        modifier = modifier
-            .fillMaxSize(),
+        modifier = modifier,
         brush = shimmerBrush,
         shape = RoundedCornerShape(8.dp)
     )
@@ -160,6 +159,7 @@ object ShimmerDefaults {
 private fun SkeletonLoaderPreview() {
     SkeletonLoader(
         modifier = Modifier
+            .fillMaxSize()
             .padding(16.dp),
     )
 }

@@ -11,7 +11,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -19,10 +18,17 @@ import androidx.compose.ui.unit.sp
 import io.github.vladchenko.weatherforecast.core.domain.model.CityModel
 import io.github.vladchenko.weatherforecast.core.ui.utils.UiUtils.formatFullCityName
 
+/**
+ * Displays a single city suggestion as a clickable row.
+ *
+ * Shows the full city name (city, state, country) in a rounded background.
+ *
+ * @param city City model to display
+ * @param onItemClick Callback triggered when the item is clicked
+ */
 @Composable
 fun CitySuggestionItem(
     city: CityModel,
-    mainContentColor: Color,
     onItemClick: (CityModel) -> Unit
 ) {
     Row(
@@ -34,9 +40,8 @@ fun CitySuggestionItem(
         Text(
             modifier = Modifier
                 .clip(shape = RoundedCornerShape(20.dp))
-                .background(MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.3f))
+                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.3f))
                 .padding(horizontal = 16.dp, vertical = 4.dp),
-            color = mainContentColor,
             text = formatFullCityName(city.name, city.state, city.country),
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold
@@ -56,7 +61,6 @@ private fun CitySuggestionItemPreview() {
     )
     CitySuggestionItem(
         city = city,
-        mainContentColor = Color.White,
         onItemClick = {}
     )
 }

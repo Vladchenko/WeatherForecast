@@ -18,6 +18,7 @@
         <item name="colorWarning">@color/colorYellow</item>
         <item name="colorError">@color/colorLightRed</item>
 
-        <item name="android:background">@color/skyColor</item>
+        <item name="colorSky">@color/colorSkyLight</item>
+        <item name="colorGround">@color/colorGroundLight</item>
     </style>
 </resources>

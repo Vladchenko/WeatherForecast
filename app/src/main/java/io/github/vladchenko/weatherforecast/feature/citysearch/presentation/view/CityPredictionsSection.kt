@@ -1,7 +1,10 @@
 package io.github.vladchenko.weatherforecast.feature.citysearch.presentation.view
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -10,19 +13,33 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.vladchenko.weatherforecast.core.domain.model.CityModel
-import io.github.vladchenko.weatherforecast.core.ui.component.ProgressBar
+import io.github.vladchenko.weatherforecast.core.ui.component.SkeletonLoader
 import io.github.vladchenko.weatherforecast.core.ui.state.DataSource
 import io.github.vladchenko.weatherforecast.core.ui.state.WeatherUiState
 
+/**
+ * Composable that displays city search predictions based on [WeatherUiState].
+ *
+ * Handles three states:
+ * - Success: shows list of predicted cities or a "No cities found" message
+ * - Loading: shows a skeleton loader with shimmer effect
+ * - Error: shows an error message
+ *
+ * @param predictions Data state containing the list of predicted cities
+ * @param onItemClick Callback triggered when a city item is clicked
+ */
 @Composable
 fun CityPredictionsSection(
     predictions: WeatherUiState<List<CityModel>>?,
-    mainContentColor: Color,
     onItemClick: (CityModel) -> Unit
 ) {
     when (predictions) {
         is WeatherUiState.Loading -> {
-            ProgressBar()
+            SkeletonLoader(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(40.dp)
+            )
         }
         is WeatherUiState.Error -> {
             Text(
@@ -38,7 +55,6 @@ fun CityPredictionsSection(
                     predictions.data.forEach { city ->
                         CitySuggestionItem(
                             city = city,
-                            mainContentColor = mainContentColor,
                             onItemClick = onItemClick
                         )
                     }
@@ -47,7 +63,7 @@ fun CityPredictionsSection(
                 Text(
                     text = "No cities found",
                     modifier = Modifier.padding(16.dp),
-                    color = mainContentColor.copy(alpha = 0.6f),
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                     fontSize = 14.sp
                 )
             }
@@ -68,7 +84,6 @@ private fun CityPredictionsSectionSuccessPreview() {
     )
     CityPredictionsSection(
         predictions = WeatherUiState.Success(data = predictions, DataSource.LOCAL),
-        mainContentColor = Color.White,
         onItemClick = {}
     )
 }
@@ -78,7 +93,6 @@ private fun CityPredictionsSectionSuccessPreview() {
 private fun CityPredictionsSectionEmptyPreview() {
     CityPredictionsSection(
         predictions = WeatherUiState.Success(data = emptyList(), DataSource.LOCAL),
-        mainContentColor = Color.White,
         onItemClick = {}
     )
 }

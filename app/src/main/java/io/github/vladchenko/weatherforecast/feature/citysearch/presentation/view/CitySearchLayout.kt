@@ -1,6 +1,6 @@
 ﻿package io.github.vladchenko.weatherforecast.feature.citysearch.presentation.view
 
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,13 +18,10 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.github.vladchenko.weatherforecast.R
 import io.github.vladchenko.weatherforecast.core.domain.model.CityModel
 import io.github.vladchenko.weatherforecast.core.presentation.AppBarViewModel
 import io.github.vladchenko.weatherforecast.core.presentation.models.AppBarUiState
@@ -32,6 +29,7 @@ import io.github.vladchenko.weatherforecast.core.ui.state.WeatherUiState
 import io.github.vladchenko.weatherforecast.core.ui.status.TextType
 import io.github.vladchenko.weatherforecast.core.ui.utils.UiUtils.rememberResolvedColorAttr
 import io.github.vladchenko.weatherforecast.core.ui.utils.UiUtils.toToolbarSubtitleFontSize
+import io.github.vladchenko.weatherforecast.core.ui.utils.UiUtils.weatherBackgroundBrush
 import io.github.vladchenko.weatherforecast.feature.citysearch.presentation.event.CitySelectionEvent
 import io.github.vladchenko.weatherforecast.feature.recentcities.domain.model.RecentCities
 import kotlinx.collections.immutable.ImmutableList
@@ -80,7 +78,6 @@ fun CitySearchLayout(
                         Text(
                             modifier = Modifier.padding(top = 4.dp),
                             text = stringResource(appBarUiState.titleResId),
-                            color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
                             text = when (appBarUiState.subtitle) {
@@ -102,23 +99,22 @@ fun CitySearchLayout(
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
                             "backIcon",
-                            tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
+                    titleContentColor = MaterialTheme.colorScheme.onSurface,
+                    actionIconContentColor = MaterialTheme.colorScheme.onSurface
+                )
             )
         },
         content = { innerPadding ->
-            Image(
-                painter = painterResource(id = R.drawable.background2),
-                contentDescription = null,
-                contentScale = ContentScale.FillBounds,
-                modifier = Modifier.fillMaxSize(),
-            )
             Box(
                 modifier = Modifier
                     .fillMaxSize()
+                    .background(brush = weatherBackgroundBrush())
                     .padding(innerPadding)
             ) {
                 Column(modifier = Modifier.padding(horizontal = 16.dp)) {
@@ -126,7 +122,6 @@ fun CitySearchLayout(
                         text = citySelectionTitle,
                         modifier = Modifier.padding(top = 16.dp),
                         fontSize = 16.sp,
-                        color = MaterialTheme.colorScheme.onSurface
                     )
                     AddressEdit(
                         modifier = Modifier,
@@ -136,7 +131,6 @@ fun CitySearchLayout(
                         onCitySelected = onCitySelected,
                         onCitySelectionEvent = onCitySelectionEvent,
                         cityMaskPredictions = cityPredictionsUiState,
-                        mainContentColor = MaterialTheme.colorScheme.onSurface,
                         onRecentsDelete = { onCitySelectionEvent(CitySelectionEvent.ClearRecentCities) }
                     )
                 }

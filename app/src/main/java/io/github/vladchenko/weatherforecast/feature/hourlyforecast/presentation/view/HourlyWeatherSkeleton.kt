@@ -13,9 +13,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -25,7 +25,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
@@ -33,8 +32,6 @@ import androidx.compose.ui.unit.dp
  */
 @Composable
 fun HourlyWeatherSkeleton(
-    itemWidth: Dp = 130.dp,
-    itemHeight: Dp = 100.dp,
     itemsCount: Int = 5,
     shimmerColors: HourlyShimmerColors = HourlyShimmerDefaults.colors()
 ) {
@@ -43,8 +40,6 @@ fun HourlyWeatherSkeleton(
     LazyRow {
         items(itemsCount) {
             HourlyForecastItemSkeleton(
-                width = itemWidth,
-                height = itemHeight,
                 shimmerBrush = shimmerBrush
             )
         }
@@ -56,24 +51,24 @@ fun HourlyWeatherSkeleton(
  */
 @Composable
 fun HourlyForecastItemSkeleton(
-    width: Dp,
-    height: Dp,
+    modifier: Modifier = Modifier,
     shimmerBrush: Brush
 ) {
     Column(
-        modifier = Modifier
-            .width(width)
-            .height(height)
-            .padding(start = 12.dp)
+        modifier = modifier
+            .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
+            .mask(
+                brush = cardFadeGradient()
+            )
             .background(shimmerBrush),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         ShimmerBox(
             modifier = Modifier
-                .width(130.dp)
-                .height(100.dp),
+                .fillMaxWidth()
+                .height(300.dp),
             brush = shimmerBrush
         )
     }
@@ -100,7 +95,7 @@ private fun ShimmerBox(
  * Creates a brush with shimmer animation effect for HourlyForecast background.
  */
 @Composable
-private fun rememberHourlyShimmerBrush(
+fun rememberHourlyShimmerBrush(
     shimmerColors: HourlyShimmerColors
 ): Brush {
     val infiniteTransition = rememberInfiniteTransition(label = "hourlyShimmer")
@@ -161,8 +156,8 @@ object HourlyShimmerDefaults {
      */
     @Composable
     fun colors(
-        baseColor: Color = Color.White.copy(alpha = 0.15f),
-        highlightColor: Color = Color.White.copy(alpha = 0.4f),
+        baseColor: Color = MaterialTheme.colorScheme.surface.copy(alpha = 0.15f),
+        highlightColor: Color = MaterialTheme.colorScheme.surface.copy(alpha = 0.4f),
         durationMs: Int = 1500
     ): HourlyShimmerColors {
         return HourlyShimmerColors(
@@ -178,15 +173,11 @@ object HourlyShimmerDefaults {
  */
 @Composable
 fun HourlyForecastItemSkeletonSimple(
-    width: Dp,
-    height: Dp,
     shimmerColors: HourlyShimmerColors = HourlyShimmerDefaults.colors()
 ) {
     val shimmerBrush = rememberHourlyShimmerBrush(shimmerColors = shimmerColors)
 
     HourlyForecastItemSkeleton(
-        width = width,
-        height = height,
         shimmerBrush = shimmerBrush
     )
 }
@@ -199,8 +190,6 @@ fun HourlyForecastItemSkeletonSimple(
 @Composable
 private fun HourlyWeatherSkeletonPreview() {
     HourlyWeatherSkeleton(
-        itemWidth = 130.dp,
-        itemHeight = 100.dp,
         itemsCount = 5
     )
 }
@@ -218,9 +207,6 @@ private fun HourlyForecastItemSkeletonPreview() {
             .fillMaxWidth(),
         contentAlignment = Alignment.Center
     ) {
-        HourlyForecastItemSkeletonSimple(
-            width = 130.dp,
-            height = 100.dp
-        )
+        HourlyForecastItemSkeletonSimple()
     }
 }

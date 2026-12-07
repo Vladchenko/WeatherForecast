@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
@@ -20,7 +21,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -54,7 +54,6 @@ import kotlinx.collections.immutable.toImmutableList
  * @param query Current search query string
  * @param queryLabel Label shown in the search field
  * @param useOutlined Whether to use outlined text field style
- * @param mainContentColor Primary text/icon color
  * @param onQueryChanged Called when user types in the search field
  * @param predictions Current state of city prediction results
  * @param recentCities Current state of recently used cities
@@ -70,7 +69,6 @@ fun AutoCompleteUI(
     query: String,
     queryLabel: String,
     useOutlined: Boolean = false,
-    mainContentColor: Color,
     onQueryChanged: (String) -> Unit,
     predictions: WeatherUiState<ImmutableList<CityModel>>?,
     recentCities: WeatherUiState<RecentCities>?,
@@ -89,7 +87,6 @@ fun AutoCompleteUI(
             query = query,
             label = queryLabel,
             useOutlined = useOutlined,
-            mainContentColor = mainContentColor,
             onQueryChanged = onQueryChanged,
             onDoneActionClick = {
                 keyboardController?.hide()
@@ -115,13 +112,13 @@ fun AutoCompleteUI(
                     Text(
                         text = "Recent cities:",
                         modifier = Modifier.padding(start = 16.dp),
-                        color = mainContentColor.copy(alpha = 0.6f),
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                     )
                     Image(
                         modifier = Modifier.clickable(
                             onClick = onRecentsDelete
                         ),
-                        colorFilter = ColorFilter.tint(color = mainContentColor),
+                        colorFilter = ColorFilter.tint(color = MaterialTheme.colorScheme.onSurface),
                         painter = painterResource(id = R.drawable.baseline_delete_forever_24),
                         contentDescription = null,
                         contentScale = ContentScale.FillBounds,
@@ -139,7 +136,6 @@ fun AutoCompleteUI(
                 item {
                     CityListSection(
                         citiesState = recentCities,
-                        mainContentColor = mainContentColor,
                         onItemClick = onItemClick,
                         emptyText = "No recent cities"
                     )
@@ -156,7 +152,6 @@ fun AutoCompleteUI(
                 item {
                     CityPredictionsSection(
                         predictions = predictions,
-                        mainContentColor = mainContentColor,
                         onItemClick = onItemClick
                     )
                 }
@@ -176,7 +171,6 @@ private fun AutoCompleteUINoRecentPreview() {
         query = "",
         queryLabel = "Enter city",
         useOutlined = true,
-        mainContentColor = Color.White,
         onQueryChanged = {},
         predictions = null,
         recentCities = WeatherUiState.Success(data = recentCities, source = DataSource.LOCAL),
@@ -214,7 +208,6 @@ private fun AutoCompleteUIRecentPreview() {
         query = "",
         queryLabel = "Enter city",
         useOutlined = true,
-        mainContentColor = Color.White,
         onQueryChanged = {},
         predictions = null,
         recentCities = WeatherUiState.Success(data = recentCities, source = DataSource.LOCAL),
@@ -253,7 +246,6 @@ private fun AutoCompleteUISearchPreview() {
         query = "Chi",
         queryLabel = "Enter city",
         useOutlined = true,
-        mainContentColor = Color.White,
         onQueryChanged = {},
         predictions = predictions,
         recentCities = null,

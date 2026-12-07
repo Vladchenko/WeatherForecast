@@ -10,6 +10,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -40,12 +41,9 @@ import androidx.compose.ui.unit.dp
  * - Tapping clear button triggers [onClearClick]
  * - Focus state changes are reported via [onFocusChanged]
  *
- * Fully customizable via [mainContentColor], which affects text, label, indicator, and icon colors.
- *
  * @param query Current text value
  * @param label Field label (displayed as floating label or placeholder)
  * @param useOutlined Whether to use OutlinedTextField variant
- * @param mainContentColor Primary color used for text, labels, indicators, and icons
  * @param onDoneActionClick Callback when user taps "Done" on keyboard
  * @param onClearClick Callback when clear button is pressed
  * @param onQueryChanged Callback triggered on each text change
@@ -57,7 +55,6 @@ fun QuerySearch(
     query: String,
     label: String,
     useOutlined: Boolean = false,
-    mainContentColor: Color,
     onDoneActionClick: () -> Unit = {},
     onClearClick: () -> Unit = {},
     onQueryChanged: (String) -> Unit,
@@ -66,36 +63,33 @@ fun QuerySearch(
     var showClearButton by remember { mutableStateOf(false) }
 
     val textFieldColors = TextFieldDefaults.colors(
-        focusedTextColor = mainContentColor,
-        unfocusedTextColor = mainContentColor,
-        disabledTextColor = mainContentColor.copy(alpha = 0.38f),
+        disabledTextColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
         errorTextColor = Color.Red,
         focusedContainerColor = Color.Transparent,
         unfocusedContainerColor = Color.Transparent,
         disabledContainerColor = Color.Transparent,
         errorContainerColor = Color.Transparent,
-        cursorColor = mainContentColor,
         errorCursorColor = Color.Red,
         selectionColors = LocalTextSelectionColors.current,
-        focusedIndicatorColor = mainContentColor,
-        unfocusedIndicatorColor = mainContentColor.copy(alpha = 0.6f),
-        disabledIndicatorColor = mainContentColor.copy(alpha = 0.38f),
+        focusedIndicatorColor = MaterialTheme.colorScheme.onSurface,
+        unfocusedIndicatorColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+        disabledIndicatorColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
         errorIndicatorColor = Color.Red,
-        focusedLabelColor = mainContentColor,
-        unfocusedLabelColor = mainContentColor.copy(alpha = 0.6f),
-        disabledLabelColor = mainContentColor.copy(alpha = 0.38f),
+        focusedLabelColor = MaterialTheme.colorScheme.onSurface,
+        unfocusedLabelColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+        disabledLabelColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
         errorLabelColor = Color.Red,
-        focusedPlaceholderColor = mainContentColor.copy(alpha = 0.5f),
-        unfocusedPlaceholderColor = mainContentColor.copy(alpha = 0.5f),
-        disabledPlaceholderColor = mainContentColor.copy(alpha = 0.38f),
+        focusedPlaceholderColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
+        unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
+        disabledPlaceholderColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
         errorPlaceholderColor = Color.Red,
-        focusedSupportingTextColor = mainContentColor.copy(alpha = 0.6f),
-        unfocusedSupportingTextColor = mainContentColor.copy(alpha = 0.6f),
-        disabledSupportingTextColor = mainContentColor.copy(alpha = 0.38f),
+        focusedSupportingTextColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+        unfocusedSupportingTextColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+        disabledSupportingTextColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
         errorSupportingTextColor = Color.Red,
-        focusedTrailingIconColor = mainContentColor.copy(alpha = 0.6f),
-        unfocusedTrailingIconColor = mainContentColor.copy(alpha = 0.6f),
-        disabledTrailingIconColor = mainContentColor.copy(alpha = 0.38f),
+        focusedTrailingIconColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+        unfocusedTrailingIconColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+        disabledTrailingIconColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
         errorTrailingIconColor = Color.Red
     )
 
@@ -155,7 +149,6 @@ private fun QuerySearchPreview() {
         query = "New York",
         label = "Enter city name",
         useOutlined = true,
-        mainContentColor = Color.White,
         onQueryChanged = {},
         onClearClick = {},
         onDoneActionClick = {}

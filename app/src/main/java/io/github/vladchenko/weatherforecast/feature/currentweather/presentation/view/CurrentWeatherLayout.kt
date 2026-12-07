@@ -6,21 +6,19 @@ import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.calculateEndPadding
-import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -28,6 +26,8 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Timeline
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -57,7 +57,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.vladchenko.weatherforecast.R
@@ -65,15 +64,17 @@ import io.github.vladchenko.weatherforecast.core.domain.model.CityLocationModel
 import io.github.vladchenko.weatherforecast.core.domain.model.Coordinate
 import io.github.vladchenko.weatherforecast.core.domain.model.HourlyWeather
 import io.github.vladchenko.weatherforecast.core.presentation.models.AppBarUiState
-import io.github.vladchenko.weatherforecast.core.ui.component.BackgroundImage
 import io.github.vladchenko.weatherforecast.core.ui.component.ShimmerDefaults
 import io.github.vladchenko.weatherforecast.core.ui.component.SkeletonLoader
 import io.github.vladchenko.weatherforecast.core.ui.state.WeatherUiState
 import io.github.vladchenko.weatherforecast.core.ui.status.TextType
 import io.github.vladchenko.weatherforecast.core.ui.utils.UiUtils.rememberResolvedColorAttr
 import io.github.vladchenko.weatherforecast.core.ui.utils.UiUtils.toToolbarSubtitleFontSize
+import io.github.vladchenko.weatherforecast.core.ui.utils.UiUtils.weatherBackgroundBrush
 import io.github.vladchenko.weatherforecast.feature.currentweather.presentation.models.CurrentWeatherUi
 import io.github.vladchenko.weatherforecast.feature.hourlyforecast.presentation.view.HourlyWeatherLayout
+import io.github.vladchenko.weatherforecast.feature.hourlyforecast.presentation.view.cardFadeGradient
+import io.github.vladchenko.weatherforecast.feature.hourlyforecast.presentation.view.mask
 
 /**
  * Main weather screen layout.
@@ -130,7 +131,7 @@ fun CurrentWeatherLayout(
     val refreshState = rememberPullToRefreshState()
     var showHourlyForecast by remember { mutableStateOf(false) }
 
-    // Разрешаем цвет аттрибута в UI-слое, где есть правильный Context
+    // Resolve color attribute in the UI layer where proper Context is available
     val statusColor = rememberResolvedColorAttr(appBarUiState.subtitleColorAttr)
 
     LaunchedEffect(showHourlyForecast) {
@@ -164,7 +165,6 @@ fun CurrentWeatherLayout(
                         Text(
                             modifier = Modifier.padding(top = 4.dp),
                             text = stringResource(appBarUiState.titleResId),
-                            color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
                             text = when (appBarUiState.subtitle) {
@@ -175,6 +175,7 @@ fun CurrentWeatherLayout(
                                         *appBarUiState.subtitle.args
                                     )
                                 }
+
                                 is TextType.Empty -> ""
                             },
                             color = statusColor,
@@ -189,7 +190,6 @@ fun CurrentWeatherLayout(
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
                             "backIcon",
-                            tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
                 },
@@ -200,24 +200,26 @@ fun CurrentWeatherLayout(
                             Icon(
                                 Icons.Default.MoreVert,
                                 contentDescription = "More options",
-                                tint = MaterialTheme.colorScheme.onSurface
                             )
                         }
                         DropdownMenu(
                             modifier = Modifier
-                                .background(Color.Transparent)
-                                .border(1.dp, MaterialTheme.colorScheme.onSurface),
+                                .background(color = MaterialTheme.colorScheme.surface.copy(alpha = 0.7f)),
                             expanded = expanded,
-                            tonalElevation = 0.dp,
+                            shape = RoundedCornerShape(8.dp),
+                            tonalElevation = 4.dp,
                             shadowElevation = 0.dp,
                             onDismissRequest = { expanded = false },
                             containerColor = Color.Transparent,
-                            border = null,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface)
                         ) {
                             DropdownMenuItem(
                                 modifier = Modifier
                                     .background(Color.Transparent),
-                                onClick = { showHourlyForecast = !showHourlyForecast },
+                                onClick = {
+                                    showHourlyForecast = !showHourlyForecast
+                                    expanded = false
+                                },
                                 text = {
                                     Text(stringResource(R.string.hourly_forecast))
                                 },
@@ -269,7 +271,10 @@ fun CurrentWeatherLayout(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color.Transparent
+                    containerColor = Color.Transparent,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
+                    titleContentColor = MaterialTheme.colorScheme.onSurface,
+                    actionIconContentColor = MaterialTheme.colorScheme.onSurface
                 )
             )
         },
@@ -290,11 +295,10 @@ fun CurrentWeatherLayout(
                     }
                 }
             }
-            BackgroundImage()
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(16.dp)
+                    .background(brush = weatherBackgroundBrush())
             ) {
                 PullToRefreshBox(
                     state = refreshState,
@@ -314,23 +318,13 @@ fun CurrentWeatherLayout(
                 ) {
                     Column(
                         modifier = Modifier
-                            .padding(
-                                PaddingValues(
-                                    start = innerPadding.calculateStartPadding(
-                                        LayoutDirection.Ltr
-                                    ),
-                                    top = innerPadding.calculateTopPadding(),
-                                    end = innerPadding.calculateEndPadding(LayoutDirection.Ltr),
-                                )
-                            )
                             .fillMaxSize()
                             .verticalScroll(rememberScrollState()),
-                        verticalArrangement = Arrangement.SpaceBetween,
                     ) {
                         AnimatedContent(
                             targetState = weatherUiState,
                             transitionSpec = {
-                                // Сначала старый исчезает, потом новый появляется
+                                // Old content fades out first, then new content fades in
                                 ContentTransform(
                                     targetContentEnter = fadeIn(
                                         animationSpec = tween(
@@ -349,9 +343,17 @@ fun CurrentWeatherLayout(
                             when (state) {
                                 is WeatherUiState.Loading -> {
                                     SkeletonLoader(
+                                        modifier = Modifier
+                                            .padding(innerPadding)
+                                            .padding(16.dp)
+                                            .fillMaxSize(),
                                         shimmerColors = ShimmerDefaults.colors(
-                                            baseColor = Color.White.copy(alpha = 0.03f),
-                                            highlightColor = Color.White.copy(alpha = 0.35f),
+                                            baseColor = MaterialTheme.colorScheme.onSurface.copy(
+                                                alpha = 0.03f
+                                            ),
+                                            highlightColor = MaterialTheme.colorScheme.onSurface.copy(
+                                                alpha = 0.35f
+                                            ),
                                             durationMs = 2000,
                                         )
                                     )
@@ -369,21 +371,16 @@ fun CurrentWeatherLayout(
 
                                 is WeatherUiState.Success -> {
                                     Column(
-                                        modifier = Modifier.fillMaxWidth(), // Только ширина, высоту контролирует AnimatedContent
-                                        verticalArrangement = Arrangement.SpaceBetween,
+                                        modifier = Modifier.fillMaxWidth(), // Width controlled, height by AnimatedContent
+                                        verticalArrangement = Arrangement.Center,
+                                        horizontalAlignment = Alignment.CenterHorizontally
                                     ) {
                                         MainContent(
-                                            innerPadding = PaddingValues(),
-                                            mainContentTextColor = MaterialTheme.colorScheme.onSurface,
                                             onCityClick = onNavigateToCitySelection,
                                             uiState = state
                                         )
                                         AnimatedVisibility(visible = showHourlyForecast) {
                                             HourlyWeatherLayout(
-                                                itemWidth = 130.dp,
-                                                itemHeight = 100.dp,
-                                                statusColor,
-                                                mainContentTextColor = MaterialTheme.colorScheme.onSurface,
                                                 hourlyWeather = hourlyWeatherUiState,
                                             )
                                         }
@@ -407,70 +404,73 @@ fun CurrentWeatherLayout(
  *
  * City name is clickable and triggers [onCityClick].
  *
- * @param innerPadding inner padding from scaffold to prevent system UI overlap
- * @param mainContentTextColor color applied to all text elements
  * @param onCityClick callback triggered when city name is clicked
  * @param uiState success state containing current weather data
  */
 @Composable
 private fun MainContent(
-    innerPadding: PaddingValues,
-    mainContentTextColor: Color,
     onCityClick: () -> Unit,
     uiState: WeatherUiState.Success<CurrentWeatherUi>,
 ) {
-    Column(
+    Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(innerPadding),
-        horizontalAlignment = Alignment.CenterHorizontally
+            .mask(
+                brush = cardFadeGradient()
+            ),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.3f)
+        )
     ) {
-        Text(
-            modifier = Modifier.padding(top = 50.dp),
-            text = uiState.data.dateTime,
-            fontSize = 18.sp,
-            color = mainContentTextColor
-        )
-        Text(
+        Column(
             modifier = Modifier
-                .padding(start = 32.dp, top = 24.dp, end = 32.dp)
-                .clickable {
-                    onCityClick()
-                },
-            text = uiState.data.city,
-            textAlign = TextAlign.Center,
-            fontWeight = FontWeight.Bold,
-            color = mainContentTextColor,
-            fontSize = 36.sp,
-            lineHeight = 40.sp,
-        )
-        Row(
-            modifier = Modifier
-                .padding(top = 24.dp)
-                .align(Alignment.CenterHorizontally)
+                .fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = uiState.data.temperature,
-                fontSize = 60.sp,
-                color = mainContentTextColor,
-                textAlign = TextAlign.Center
+                modifier = Modifier.padding(top = 32.dp),
+                text = uiState.data.dateTime,
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.titleLarge,
             )
             Text(
-                text = uiState.data.temperatureType,
-                color = mainContentTextColor,
-                fontSize = 30.sp,
+                modifier = Modifier
+                    .padding(top = 24.dp)
+                    .clickable {
+                        onCityClick()
+                    },
+                text = uiState.data.city,
+                textAlign = TextAlign.Center,
+                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.displaySmall,
+                lineHeight = 40.sp,
             )
-            Image(
-                modifier = Modifier.padding(start = 8.dp),
-                painter = painterResource(id = uiState.data.weatherIconId),
-                contentDescription = uiState.data.weatherType
+            Row(
+                modifier = Modifier
+                    .padding(top = 24.dp)
+                    .align(Alignment.CenterHorizontally)
+            ) {
+                Text(
+                    text = uiState.data.temperature,
+                    style = MaterialTheme.typography.displayLarge,
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    text = uiState.data.temperatureType,
+                    style = MaterialTheme.typography.headlineLarge,
+                )
+                Image(
+                    modifier = Modifier.padding(start = 8.dp),
+                    painter = painterResource(id = uiState.data.weatherIconId),
+                    contentDescription = uiState.data.weatherType
+                )
+            }
+            Text(
+                modifier = Modifier.padding(top = 16.dp, bottom = 32.dp),
+                text = uiState.data.weatherType,
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.headlineSmall
             )
         }
-        Text(
-            modifier = Modifier.padding(top = 16.dp),
-            text = uiState.data.weatherType,
-            color = mainContentTextColor,
-            fontSize = 18.sp
-        )
     }
 }

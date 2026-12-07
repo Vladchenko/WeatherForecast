@@ -4,22 +4,21 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.BlendMode
@@ -30,14 +29,15 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.vladchenko.weatherforecast.R
 import io.github.vladchenko.weatherforecast.core.domain.model.HourlyItemDomainModel
 import io.github.vladchenko.weatherforecast.core.domain.model.HourlyWeather
 import io.github.vladchenko.weatherforecast.core.ui.state.WeatherUiState
+import io.github.vladchenko.weatherforecast.core.ui.utils.UiUtils.rememberResolvedColorAttr
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -45,23 +45,15 @@ import java.util.Locale
 /**
  * Composable function that displays the hourly forecast section.
  *
- * Shows a horizontal scrollable list of hourly weather data including time, temperature,
+ * Shows a vertical list of hourly weather data including time, temperature,
  * and weather condition. If the provided [hourlyWeather] is null, nothing is rendered.
- *
- * @param itemWidth width of each hourly forecast item
- * @param itemHeight height of each hourly forecast item
- * @param statusColor to display status messages with proper color
- * @param mainContentTextColor to display main content with proper color
- * @param hourlyWeather Data model containing a list of hourly forecasts
  */
 @Composable
 fun HourlyWeatherLayout(
-    itemWidth: Dp,
-    itemHeight: Dp,
-    statusColor: Color,
-    mainContentTextColor: Color,
     hourlyWeather: WeatherUiState<HourlyWeather>?,
 ) {
+    val statusColor = rememberResolvedColorAttr(R.attr.colorInfo)
+
     if (hourlyWeather == null) {
         return
     }
@@ -70,84 +62,73 @@ fun HourlyWeatherLayout(
         modifier = Modifier
             .fillMaxWidth()
     ) {
-        Text(
-            text = stringResource(R.string.forecast_hourly),
-            modifier = Modifier
-                .padding(bottom = 4.dp)
-                .clip(RoundedCornerShape(24.dp))
-                .background(color = mainContentTextColor.copy(alpha = 0.4f))
-                .padding(horizontal = 16.dp, vertical = 8.dp)
-                .align(Alignment.CenterHorizontally),
-            textAlign = TextAlign.Center,
-            color = Color.White,
-            style = MaterialTheme.typography.titleLarge
-        )
-        Box(
-            modifier = Modifier
-                .height(itemHeight)
-                .padding(vertical = 8.dp)
-                .fillMaxWidth(),
-        ) {
-            when (hourlyWeather) {
-                is WeatherUiState.Error -> {
-                    Box(
-                        modifier = Modifier
-                            .clip(shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
-                            .fillMaxSize()
-                            .background(color = mainContentTextColor.copy(alpha = 0.4f)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = stringResource(hourlyWeather.messageId),
-                            fontSize = 32.sp,
-                            color = statusColor,
-                            textAlign = TextAlign.Center
-                        )
-                    }
-                }
-
-                is WeatherUiState.Loading -> {
-                    HourlyWeatherSkeleton(
-                        itemWidth = 130.dp,
-                        itemHeight = 100.dp,
-                        itemsCount = 5,
-                        shimmerColors = HourlyShimmerDefaults.colors(
-                            baseColor = Color.White.copy(alpha = 0.03f),
-                            highlightColor = Color.White.copy(alpha = 0.35f)
-                        )
+        when (hourlyWeather) {
+            is WeatherUiState.Error -> {
+                Box(
+                    modifier = Modifier
+                        .clip(shape = RoundedCornerShape(16.dp))
+                        .fillMaxSize()
+                        .background(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = stringResource(hourlyWeather.messageId),
+                        fontSize = 32.sp,
+                        color = statusColor,
+                        textAlign = TextAlign.Center
                     )
                 }
+            }
 
-                is WeatherUiState.Success -> {
-                    Box(
+            is WeatherUiState.Loading -> {
+                val shimmerBrush =
+                    rememberHourlyShimmerBrush(shimmerColors = HourlyShimmerDefaults.colors())
+                HourlyForecastItemSkeleton(
+                    modifier = Modifier.padding(top = 16.dp),
+                    shimmerBrush = shimmerBrush
+                )
+            }
+
+            is WeatherUiState.Success -> {
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(300.dp)
+                        .padding(top = 16.dp)
+                        .mask(
+                            brush = cardFadeGradient()
+                        ),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.3f)
+                    )
+                ) {
+                    Text(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .mask(
-                                brush = horizontalFadeGradient(
-                                    startFadeDp = 16,   // 80.dp слева — пустое пространство
-                                    endFadeDp = 16,     // 80.dp справа — пустое пространство
-                                    fadeWidthDp = 100    // 40.dp — ширина самого затухания
-                                )
-                            )
+                            .padding(top = 16.dp, bottom = 16.dp),
+                        text = stringResource(R.string.hourly_forecast),
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center
+                    )
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        LazyRow(
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            items(hourlyWeather.data.hourlyForecasts) { forecast ->
-                                HourlyForecastItem(
-                                    itemWidth,
-                                    itemHeight,
-                                    mainContentTextColor,
-                                    forecast
-                                )
-                            }
+                        items(hourlyWeather.data.hourlyForecasts) { forecast ->
+                            HourlyForecastItem(
+                                forecast
+                            )
                         }
                     }
                 }
+            }
 
-                WeatherUiState.Idle -> {
-                    // Do nothing
-                }
+            WeatherUiState.Idle -> {
+                // Do nothing
             }
         }
     }
@@ -155,66 +136,44 @@ fun HourlyWeatherLayout(
 }
 
 /**
- * Private composable that renders a single hourly forecast item as a card.
+ * Private composable that renders a single hourly forecast item as a horizontal row.
  *
  * Displays:
  * - Time (formatted from timestamp)
  * - Temperature in degrees Celsius
  * - Weather description (e.g., "clear sky", "light rain")
  *
- * Styled with rounded corners, fixed size, and centered content.
+ * Each text element uses a weight to distribute space proportionally.
  *
- * @param width of item to display weather forecast for one hour
- * @param height of item to display weather forecast for one hour
- * @param textColor for all text present in view
  * @param forecast Domain model containing weather forecast data for one hour
  */
 @Composable
 private fun HourlyForecastItem(
-    width: Dp,
-    height: Dp,
-    textColor: Color,
     forecast: HourlyItemDomainModel
 ) {
-    Surface(
+    Row(
         modifier = Modifier
-            .width(width)
-            .height(height)
-            .padding(start = 12.dp),
-        color = Color.White.copy(alpha = 0.4f),
-        shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
+            .fillMaxWidth()
+            .padding(start = 64.dp, end = 32.dp),
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .alpha(1f),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Text(
-                text = formatTime(forecast.timestamp),
-                style = MaterialTheme.typography.bodyMedium,
-                textAlign = TextAlign.Center,
-                fontSize = 18.sp,
-                color = textColor
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = forecast.temperature,
-                style = MaterialTheme.typography.titleMedium,
-                textAlign = TextAlign.Center,
-                fontSize = 18.sp,
-                color = textColor
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = forecast.weatherDescription,
-                style = MaterialTheme.typography.bodySmall,
-                textAlign = TextAlign.Center,
-                fontSize = 14.sp,
-                color = textColor
-            )
-        }
+        Text(
+            modifier = Modifier.weight(0.8f),
+            text = formatTime(forecast.timestamp),
+            style = MaterialTheme.typography.bodyMedium,
+            fontSize = 18.sp,
+        )
+        Text(
+            modifier = Modifier.weight(0.7f),
+            text = forecast.temperature,
+            style = MaterialTheme.typography.titleMedium,
+            fontSize = 18.sp,
+        )
+        Text(
+            modifier = Modifier.weight(1f),
+            text = forecast.weatherDescription,
+            style = MaterialTheme.typography.bodySmall,
+            fontSize = 14.sp,
+        )
     }
 }
 
@@ -242,11 +201,31 @@ fun Modifier.mask(brush: Brush) = this.then(
         }
 )
 
+/**
+ * Creates a fade gradient for card-like content with default parameters (12dp margins, 30dp fade width).
+ *
+ * @return Brush with horizontal gradient from transparent to black and back
+ */
+@Composable
+fun cardFadeGradient(): Brush = horizontalFadeGradient(
+    startFadeDp = 12,
+    endFadeDp = 12,
+    fadeWidthDp = 30
+)
+
+/**
+ * Creates a fade gradient for custom content.
+ *
+ * @param startFadeDp margin from the left edge where fade begins
+ * @param endFadeDp margin from the right edge where fade begins
+ * @param fadeWidthDp width of the fade zone
+ * @return Brush with horizontal gradient from transparent to black and back
+ */
 @Composable
 fun horizontalFadeGradient(
-    startFadeDp: Int = 60,   // отступ слева до начала fade
-    endFadeDp: Int = 60,     // отступ справа до конца fade
-    fadeWidthDp: Int = 40     // ширина самой зоны затухания
+    startFadeDp: Int,
+    endFadeDp: Int,
+    fadeWidthDp: Int
 ): Brush {
     val density = LocalDensity.current
     val configuration = LocalConfiguration.current
@@ -256,14 +235,12 @@ fun horizontalFadeGradient(
     val endFadePx = with(density) { endFadeDp.dp.toPx() }
     val fadeWidthPx = with(density) { fadeWidthDp.dp.toPx() }
 
-    // Начало левого градиента
+    // Left gradient start and end positions
     val leftStart = startFadePx / screenWidthPx
-    // Конец левого градиента (где контент становится полностью видимым)
     val leftEnd = (startFadePx + fadeWidthPx) / screenWidthPx
 
-    // Начало правого градиента (где контент начинает исчезать)
+    // Right gradient start and end positions
     val rightStart = (screenWidthPx - endFadePx - fadeWidthPx) / screenWidthPx
-    // Конец правого градиента
     val rightEnd = (screenWidthPx - endFadePx) / screenWidthPx
 
     return Brush.horizontalGradient(

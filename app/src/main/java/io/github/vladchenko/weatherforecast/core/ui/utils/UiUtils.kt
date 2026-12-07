@@ -5,6 +5,7 @@ import android.util.TypedValue
 import androidx.annotation.AttrRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.TextUnit
@@ -12,7 +13,6 @@ import io.github.vladchenko.weatherforecast.R
 import io.github.vladchenko.weatherforecast.core.ui.constants.SubtitleSize
 import io.github.vladchenko.weatherforecast.core.ui.constants.UiConstants.APPBAR_SUBTITLE_DEFAULT_FONT_SIZE
 import io.github.vladchenko.weatherforecast.core.ui.constants.UiConstants.APPBAR_SUBTITLE_SMALL_FONT_SIZE
-import io.github.vladchenko.weatherforecast.core.ui.utils.UiUtils.resolveColorAttr
 
 /**
  * Presentation layer utility methods.
@@ -119,6 +119,20 @@ object UiUtils {
         val context = LocalContext.current
         return remember(attrRes) {
             context.resolveColorAttr(attrRes)
+        }
+    }
+
+    /**
+     * Creates the default vertical gradient brush used as background for weather screens.
+     *
+     * Transitions from sky color to ground color.
+     */
+    @Composable
+    fun weatherBackgroundBrush(): Brush {
+        val skyColor = rememberResolvedColorAttr(R.attr.colorSky)
+        val groundColor = rememberResolvedColorAttr(R.attr.colorGround)
+        return remember(skyColor, groundColor) {
+            Brush.verticalGradient(colors = listOf(skyColor, groundColor))
         }
     }
 }
