@@ -19,6 +19,7 @@ import io.github.vladchenko.weatherforecast.core.geolocation.GeoLocationEvent
 import io.github.vladchenko.weatherforecast.core.geolocation.GeoLocationEventBus
 import io.github.vladchenko.weatherforecast.core.navigation.api.NavigationEvent
 import io.github.vladchenko.weatherforecast.core.navigation.api.NavigationEventBus
+import io.github.vladchenko.weatherforecast.core.navigation.impl.NavAnimationUtils
 import io.github.vladchenko.weatherforecast.core.network.NetworkStateHolder
 import io.github.vladchenko.weatherforecast.core.network.connectivity.ConnectivityObserver
 import io.github.vladchenko.weatherforecast.core.preferences.PreferencesManager
@@ -176,7 +177,12 @@ class WeatherActivity : AppCompatActivity() {
                     is GeoLocationEvent.DefineDeviceLocation -> {
                         geoLocationViewModel.defineDeviceGeoLocation()
                     }
-                    else -> {
+                    is GeoLocationEvent.GotoCitySelection -> {
+                        navigationEventBus.send(
+                            event = NavigationEvent.NavigateToCitySelection(
+                                navOptions = NavAnimationUtils.fadeNavOptions()
+                            )
+                        )
                     }
                 }
             }
