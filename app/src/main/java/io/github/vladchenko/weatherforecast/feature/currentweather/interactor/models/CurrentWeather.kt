@@ -1,7 +1,7 @@
 package io.github.vladchenko.weatherforecast.feature.currentweather.interactor.models
 
-import androidx.compose.runtime.Immutable
 import io.github.vladchenko.weatherforecast.core.domain.model.CityModel
+import io.github.vladchenko.weatherforecast.core.domain.model.Coordinate
 
 /**
  * Data model representing a weather forecast response.
@@ -36,21 +36,5 @@ data class CurrentWeather(
 ) {
     override fun toString(): String {
         return "WeatherForecast(city='$city', coordinate=$coordinate, date='$dateTime', temperature='$temperature', weatherType='$weatherType', temperatureType='$temperatureType')"
-    }
-}
-
-/**
- * Coordinate of a location to provide a weather forecast for
- *
- * @property latitude 1st ordinate to locate city
- * @property longitude 2nd ordinate to locate city
- */
-@Immutable
-data class Coordinate(
-    val latitude: Double,
-    val longitude: Double,
-) {
-    override fun toString(): String {
-        return "Coordinate(latitude=$latitude, longitude=$longitude)"
     }
 }

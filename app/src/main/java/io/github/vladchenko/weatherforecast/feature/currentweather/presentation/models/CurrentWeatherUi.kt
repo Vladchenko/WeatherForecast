@@ -1,6 +1,7 @@
 package io.github.vladchenko.weatherforecast.feature.currentweather.presentation.models
 
 import androidx.compose.runtime.Immutable
+import io.github.vladchenko.weatherforecast.core.domain.model.Coordinate
 
 /**
  * Data class representing the weather forecast UI state.
@@ -29,24 +30,5 @@ data class CurrentWeatherUi(
 ) {
     override fun toString(): String {
         return "WeatherForecastUi(city='$city', coordinate=$coordinate, date='$dateTime', temperature='$temperature', weatherType='$weatherType', temperatureType='$temperatureType')"
-    }
-}
-
-/**
- * Immutable data class representing geographic coordinates.
- *
- * Used to store latitude and longitude values for a location.
- * Marked with [@Immutable] for use in Jetpack Compose state.
- *
- * @property latitude Latitude in degrees (range: -90 to +90)
- * @property longitude Longitude in degrees (range: -180 to +180)
- */
-@Immutable
-data class Coordinate(
-    val latitude: Double,
-    val longitude: Double,
-) {
-    override fun toString(): String {
-        return "Coordinate(latitude=$latitude, longitude=$longitude)"
     }
 }

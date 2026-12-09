@@ -1,9 +1,7 @@
 package io.github.vladchenko.weatherforecast.core.domain.model
 
-import javax.annotation.concurrent.Immutable
-
 /**
- * Data model for city geo location.
+ * Data model for city geolocation.
  *
  * @property name city name
  * @property latitude latitude for city
@@ -11,7 +9,6 @@ import javax.annotation.concurrent.Immutable
  * @property country that city located in
  * @property state that city located in
  */
-@Immutable
 data class CityModel(
     val name: String,
     val latitude: Double,

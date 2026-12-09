@@ -1,9 +1,9 @@
 package io.github.vladchenko.weatherforecast.feature.currentweather.presentation.mapper.domaintouimapper
 
+import io.github.vladchenko.weatherforecast.core.domain.model.Coordinate
 import io.github.vladchenko.weatherforecast.core.ui.constants.UiConstants.UI_DATE_FORMAT
 import io.github.vladchenko.weatherforecast.core.ui.utils.UiUtils.toWeatherIconRes
 import io.github.vladchenko.weatherforecast.feature.currentweather.interactor.models.CurrentWeather
-import io.github.vladchenko.weatherforecast.feature.currentweather.presentation.models.Coordinate
 import io.github.vladchenko.weatherforecast.feature.currentweather.presentation.models.CurrentWeatherUi
 import java.time.Instant
 import java.time.ZoneOffset
