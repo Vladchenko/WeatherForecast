@@ -1,33 +1,23 @@
 package io.github.vladchenko.weatherforecast.feature.hourlyforecast.presentation.view
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -36,8 +26,9 @@ import androidx.compose.ui.unit.sp
 import io.github.vladchenko.weatherforecast.R
 import io.github.vladchenko.weatherforecast.core.domain.model.HourlyItemDomainModel
 import io.github.vladchenko.weatherforecast.core.domain.model.HourlyWeather
+import io.github.vladchenko.weatherforecast.core.ui.component.ErrorCard
+import io.github.vladchenko.weatherforecast.core.ui.component.GradientCard
 import io.github.vladchenko.weatherforecast.core.ui.state.WeatherUiState
-import io.github.vladchenko.weatherforecast.core.ui.utils.UiUtils.rememberResolvedColorAttr
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -52,32 +43,31 @@ import java.util.Locale
 fun HourlyWeatherLayout(
     hourlyWeather: WeatherUiState<HourlyWeather>?,
 ) {
-    val statusColor = rememberResolvedColorAttr(R.attr.colorInfo)
-
     if (hourlyWeather == null) {
         return
     }
 
     Column(
         modifier = Modifier
+            .height(350.dp)
             .fillMaxWidth()
     ) {
         when (hourlyWeather) {
             is WeatherUiState.Error -> {
-                Box(
-                    modifier = Modifier
-                        .clip(shape = RoundedCornerShape(16.dp))
-                        .fillMaxSize()
-                        .background(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = stringResource(hourlyWeather.messageId),
-                        fontSize = 32.sp,
-                        color = statusColor,
-                        textAlign = TextAlign.Center
-                    )
-                }
+                ErrorCard(
+                    messageId = hourlyWeather.messageId,
+                    upperContent = {
+                        Text(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 16.dp),
+                            text = stringResource(R.string.hourly_forecast),
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                )
             }
 
             is WeatherUiState.Loading -> {
@@ -90,18 +80,7 @@ fun HourlyWeatherLayout(
             }
 
             is WeatherUiState.Success -> {
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(300.dp)
-                        .padding(top = 16.dp)
-                        .mask(
-                            brush = cardFadeGradient()
-                        ),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.3f)
-                    )
-                ) {
+                GradientCard {
                     Text(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -200,55 +179,3 @@ fun Modifier.mask(brush: Brush) = this.then(
             }
         }
 )
-
-/**
- * Creates a fade gradient for card-like content with default parameters (12dp margins, 30dp fade width).
- *
- * @return Brush with horizontal gradient from transparent to black and back
- */
-@Composable
-fun cardFadeGradient(): Brush = horizontalFadeGradient(
-    startFadeDp = 12,
-    endFadeDp = 12,
-    fadeWidthDp = 30
-)
-
-/**
- * Creates a fade gradient for custom content.
- *
- * @param startFadeDp margin from the left edge where fade begins
- * @param endFadeDp margin from the right edge where fade begins
- * @param fadeWidthDp width of the fade zone
- * @return Brush with horizontal gradient from transparent to black and back
- */
-@Composable
-fun horizontalFadeGradient(
-    startFadeDp: Int,
-    endFadeDp: Int,
-    fadeWidthDp: Int
-): Brush {
-    val density = LocalDensity.current
-    val configuration = LocalConfiguration.current
-    val screenWidthDp = configuration.screenWidthDp
-    val screenWidthPx = with(density) { screenWidthDp.dp.toPx() }
-    val startFadePx = with(density) { startFadeDp.dp.toPx() }
-    val endFadePx = with(density) { endFadeDp.dp.toPx() }
-    val fadeWidthPx = with(density) { fadeWidthDp.dp.toPx() }
-
-    // Left gradient start and end positions
-    val leftStart = startFadePx / screenWidthPx
-    val leftEnd = (startFadePx + fadeWidthPx) / screenWidthPx
-
-    // Right gradient start and end positions
-    val rightStart = (screenWidthPx - endFadePx - fadeWidthPx) / screenWidthPx
-    val rightEnd = (screenWidthPx - endFadePx) / screenWidthPx
-
-    return Brush.horizontalGradient(
-        0f to Color.Transparent,
-        leftStart to Color.Transparent,
-        leftEnd to Color.Black,
-        rightStart to Color.Black,
-        rightEnd to Color.Transparent,
-        1f to Color.Transparent
-    )
-}

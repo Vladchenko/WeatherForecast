@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -26,8 +27,6 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Timeline
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -64,6 +63,8 @@ import io.github.vladchenko.weatherforecast.core.domain.model.CityLocationModel
 import io.github.vladchenko.weatherforecast.core.domain.model.Coordinate
 import io.github.vladchenko.weatherforecast.core.domain.model.HourlyWeather
 import io.github.vladchenko.weatherforecast.core.presentation.models.AppBarUiState
+import io.github.vladchenko.weatherforecast.core.ui.component.ErrorCard
+import io.github.vladchenko.weatherforecast.core.ui.component.GradientCardWithColumn
 import io.github.vladchenko.weatherforecast.core.ui.component.ShimmerDefaults
 import io.github.vladchenko.weatherforecast.core.ui.component.SkeletonLoader
 import io.github.vladchenko.weatherforecast.core.ui.state.WeatherUiState
@@ -73,8 +74,6 @@ import io.github.vladchenko.weatherforecast.core.ui.utils.UiUtils.toToolbarSubti
 import io.github.vladchenko.weatherforecast.core.ui.utils.UiUtils.weatherBackgroundBrush
 import io.github.vladchenko.weatherforecast.feature.currentweather.presentation.models.CurrentWeatherUi
 import io.github.vladchenko.weatherforecast.feature.hourlyforecast.presentation.view.HourlyWeatherLayout
-import io.github.vladchenko.weatherforecast.feature.hourlyforecast.presentation.view.cardFadeGradient
-import io.github.vladchenko.weatherforecast.feature.hourlyforecast.presentation.view.mask
 
 /**
  * Main weather screen layout.
@@ -338,7 +337,9 @@ fun CurrentWeatherLayout(
                                 )
                             },
                             label = "WeatherContent",
-                            modifier = Modifier.weight(1f)
+                            modifier = Modifier
+                                .weight(1f)
+                                .wrapContentHeight()
                         ) { state ->
                             when (state) {
                                 is WeatherUiState.Loading -> {
@@ -360,19 +361,13 @@ fun CurrentWeatherLayout(
                                 }
 
                                 is WeatherUiState.Error -> {
-                                    Text(
-                                        modifier = Modifier.padding(top = 80.dp),
-                                        text = stringResource(id = state.messageId),
-                                        fontSize = 32.sp,
-                                        color = statusColor,
-                                        textAlign = TextAlign.Center
-                                    )
+                                    ErrorCard(messageId = state.messageId)
                                 }
 
                                 is WeatherUiState.Success -> {
                                     Column(
                                         modifier = Modifier.fillMaxWidth(), // Width controlled, height by AnimatedContent
-                                        verticalArrangement = Arrangement.Center,
+                                        verticalArrangement = Arrangement.spacedBy(16.dp),
                                         horizontalAlignment = Alignment.CenterHorizontally
                                     ) {
                                         MainContent(
@@ -412,65 +407,52 @@ private fun MainContent(
     onCityClick: () -> Unit,
     uiState: WeatherUiState.Success<CurrentWeatherUi>,
 ) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .mask(
-                brush = cardFadeGradient()
-            ),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.3f)
-        )
-    ) {
-        Column(
+    GradientCardWithColumn {
+        Text(
             modifier = Modifier
-                .fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .padding(top = 32.dp),
+            text = uiState.data.dateTime,
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.titleLarge,
+        )
+        Text(
+            modifier = Modifier
+                .padding(top = 24.dp)
+                .fillMaxWidth(0.8f)
+                .clickable {
+                    onCityClick()
+                },
+            text = uiState.data.city,
+            textAlign = TextAlign.Center,
+            fontWeight = FontWeight.Bold,
+            style = MaterialTheme.typography.displaySmall,
+            lineHeight = 40.sp,
+        )
+        Row(
+            modifier = Modifier
+                .padding(top = 24.dp),
+            horizontalArrangement = Arrangement.Center
         ) {
             Text(
-                modifier = Modifier.padding(top = 32.dp),
-                text = uiState.data.dateTime,
-                textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.titleLarge,
+                text = uiState.data.temperature,
+                style = MaterialTheme.typography.displayLarge,
+                textAlign = TextAlign.Center
             )
             Text(
-                modifier = Modifier
-                    .padding(top = 24.dp)
-                    .clickable {
-                        onCityClick()
-                    },
-                text = uiState.data.city,
-                textAlign = TextAlign.Center,
-                fontWeight = FontWeight.Bold,
-                style = MaterialTheme.typography.displaySmall,
-                lineHeight = 40.sp,
+                text = uiState.data.temperatureType,
+                style = MaterialTheme.typography.headlineLarge,
             )
-            Row(
-                modifier = Modifier
-                    .padding(top = 24.dp)
-                    .align(Alignment.CenterHorizontally)
-            ) {
-                Text(
-                    text = uiState.data.temperature,
-                    style = MaterialTheme.typography.displayLarge,
-                    textAlign = TextAlign.Center
-                )
-                Text(
-                    text = uiState.data.temperatureType,
-                    style = MaterialTheme.typography.headlineLarge,
-                )
-                Image(
-                    modifier = Modifier.padding(start = 8.dp),
-                    painter = painterResource(id = uiState.data.weatherIconId),
-                    contentDescription = uiState.data.weatherType
-                )
-            }
-            Text(
-                modifier = Modifier.padding(top = 16.dp, bottom = 32.dp),
-                text = uiState.data.weatherType,
-                textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.headlineSmall
+            Image(
+                modifier = Modifier.padding(start = 8.dp),
+                painter = painterResource(id = uiState.data.weatherIconId),
+                contentDescription = uiState.data.weatherType
             )
         }
+        Text(
+            modifier = Modifier.padding(top = 16.dp, bottom = 32.dp),
+            text = uiState.data.weatherType,
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.headlineSmall
+        )
     }
 }

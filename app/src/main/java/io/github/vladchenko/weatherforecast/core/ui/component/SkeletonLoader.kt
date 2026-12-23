@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -84,7 +85,7 @@ private fun rememberShimmerBrush(
                 durationMillis = shimmerColors.durationMs,
                 easing = LinearOutSlowInEasing
             ),
-            repeatMode = RepeatMode.Reverse
+            repeatMode = RepeatMode.Restart
         ),
         label = "shimmerProgress"
     )
@@ -96,12 +97,12 @@ private fun rememberShimmerBrush(
             shimmerColors.baseColor
         ),
         start = Offset(
-            x = shimmerProgress * 1500f - 500f,
-            y = shimmerProgress * 1500f - 160f
+            x = shimmerProgress * 2000f - 100f,
+            y = shimmerProgress * 2000f - 100f
         ),
         end = Offset(
-            x = shimmerProgress * 1500f + 50f,
-            y = shimmerProgress * 1500f + 160f
+            x = shimmerProgress * 2000f + 200f,
+            y = shimmerProgress * 2000f + 200f
         )
     )
 }
@@ -133,8 +134,8 @@ object ShimmerDefaults {
      */
     @Composable
     fun colors(
-        baseColor: Color = Color.White.copy(alpha = 0.1f),
-        highlightColor: Color = Color.White.copy(alpha = 0.4f),
+        baseColor: Color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.03f),
+        highlightColor: Color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f),
         durationMs: Int = 1500
     ): ShimmerColors {
         return ShimmerColors(

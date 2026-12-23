@@ -41,7 +41,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
@@ -50,6 +49,7 @@ import androidx.compose.ui.unit.sp
 import io.github.vladchenko.weatherforecast.R
 import io.github.vladchenko.weatherforecast.core.domain.model.MarkdownSegment
 import io.github.vladchenko.weatherforecast.core.presentation.models.AppBarUiState
+import io.github.vladchenko.weatherforecast.core.ui.component.ErrorCard
 import io.github.vladchenko.weatherforecast.core.ui.component.MarkdownText
 import io.github.vladchenko.weatherforecast.core.ui.component.ShimmerDefaults
 import io.github.vladchenko.weatherforecast.core.ui.component.SkeletonLoader
@@ -215,19 +215,7 @@ fun WeatherSummaryLayout(
                         }
 
                         is WeatherSummaryUiState.Error -> {
-                            Text(
-                                modifier = Modifier.padding(
-                                    top = 80.dp,
-                                    start = 32.dp,
-                                    end = 32.dp,
-                                    bottom = 32.dp
-                                ),
-                                text = stringResource(id = state.messageId),
-                                fontSize = 24.sp,
-                                color = statusColor,
-                                textAlign = TextAlign.Center,
-                                lineHeight = 32.sp
-                            )
+                            ErrorCard(messageId = state.messageId)
                         }
                     }
                 }

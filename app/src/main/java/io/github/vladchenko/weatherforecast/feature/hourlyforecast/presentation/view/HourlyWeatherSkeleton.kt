@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import io.github.vladchenko.weatherforecast.core.ui.component.cardFadeGradient
 
 /**
  * Skeleton loader for HourlyWeatherLayout with shimmer effect.
@@ -58,9 +59,7 @@ fun HourlyForecastItemSkeleton(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .mask(
-                brush = cardFadeGradient()
-            )
+            .mask(brush = cardFadeGradient())
             .background(shimmerBrush),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -119,12 +118,12 @@ fun rememberHourlyShimmerBrush(
             shimmerColors.baseColor
         ),
         start = androidx.compose.ui.geometry.Offset(
-            x = shimmerProgress * 500f - 30f,
-            y = shimmerProgress * 500f - 60f
+            x = shimmerProgress * 1200f - 150f,
+            y = shimmerProgress * 1200f - 150f
         ),
         end = androidx.compose.ui.geometry.Offset(
-            x = shimmerProgress * 500f + 30f,
-            y = shimmerProgress * 500f + 60f
+            x = shimmerProgress * 1200f + 150f,
+            y = shimmerProgress * 1200f + 150f
         )
     )
 }
@@ -156,8 +155,8 @@ object HourlyShimmerDefaults {
      */
     @Composable
     fun colors(
-        baseColor: Color = MaterialTheme.colorScheme.surface.copy(alpha = 0.15f),
-        highlightColor: Color = MaterialTheme.colorScheme.surface.copy(alpha = 0.4f),
+        baseColor: Color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.03f),
+        highlightColor: Color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f),
         durationMs: Int = 1500
     ): HourlyShimmerColors {
         return HourlyShimmerColors(
