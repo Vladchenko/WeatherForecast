@@ -1,7 +1,5 @@
 package io.github.vladchenko.weatherforecast.feature.citysearch.data.model
 
-import kotlinx.serialization.Serializable
-
 /**
  * Data Transfer Object (DTO) representing a single city search result from the network API.
  *
@@ -14,7 +12,6 @@ import kotlinx.serialization.Serializable
  * @property country The country code (e.g., "GB") where the city is located.
  * @property state Optional state or province name (e.g., "California"), if applicable.
  */
-@Serializable
 data class CitySearchResultDto(
     val name: String,
     val lat: Double,

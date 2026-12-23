@@ -1,7 +1,5 @@
 package io.github.vladchenko.weatherforecast.feature.currentweather.data.model
 
-import kotlinx.serialization.Serializable
-
 /**
  * Data Transfer Object (DTO) representing the current weather response from the OpenWeather API.
  *
@@ -23,7 +21,6 @@ import kotlinx.serialization.Serializable
  * @property name Name of the city
  * @property cod Internal status code returned by OpenWeather
  */
-@Serializable
 data class CurrentWeatherDto(
     val coord: CoordinateDto,
     val weather: List<WeatherDto>,
@@ -46,7 +43,6 @@ data class CurrentWeatherDto(
  * @property lat Latitude in decimal degrees
  * @property lon Longitude in decimal degrees
  */
-@Serializable
 data class CoordinateDto(
     val lat: Double,
     val lon: Double
@@ -62,7 +58,6 @@ data class CoordinateDto(
  * @property description Human-readable description of the weather
  * @property icon Icon code to display appropriate weather icon
  */
-@Serializable
 data class WeatherDto(
     val id: Long,
     val main: String,
@@ -80,7 +75,6 @@ data class WeatherDto(
  * @property pressure Atmospheric pressure at sea level, hPa
  * @property humidity Humidity percentage
  */
-@Serializable
 data class MainDto(
     val temp: Double,
     val feelsLike: Double,
@@ -97,7 +91,6 @@ data class MainDto(
  * @property deg Wind direction in degrees (meteorological)
  * @property gust Optional wind gust speed in m/s
  */
-@Serializable
 data class WindDto(
     val speed: Double,
     val deg: Long,
@@ -109,7 +102,6 @@ data class WindDto(
  *
  * @property all Cloudiness percentage (0-100%)
  */
-@Serializable
 data class CloudsDto(
     val all: Long
 )
@@ -123,7 +115,6 @@ data class CloudsDto(
  * @property sunrise Sunrise time, Unix timestamp (seconds)
  * @property sunset Sunset time, Unix timestamp (seconds)
  */
-@Serializable
 data class SystemDto(
     val type: Long,
     val id: Long,

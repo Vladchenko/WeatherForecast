@@ -9,9 +9,6 @@ import io.github.vladchenko.weatherforecast.feature.citysearch.data.model.CitySe
  *
  * This mapper is used to transform a list of city search results received from the API
  * into entities suitable for local storage or UI presentation.
- *
- * Note: The use of [kotlinx.serialization.InternalSerializationApi] is required due to internal serialization
- * mechanisms in Kotlin Serialization; this class should be treated as stable despite the annotation.
  */
 class CitySearchDtoMapper {
 

@@ -10,6 +10,7 @@ import io.github.vladchenko.weatherforecast.feature.currentweather.data.api.Curr
 import io.github.vladchenko.weatherforecast.feature.currentweather.data.model.CurrentWeatherDto
 import kotlinx.coroutines.withTimeout
 import retrofit2.Response
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Implementation of [CurrentWeatherRemoteDataSource] that fetches weather forecast data from the remote API.
@@ -35,13 +36,13 @@ class CurrentWeatherRemoteDataSourceImpl(
         longitude: Double
     ): DataResult<CurrentWeatherDto> {
         return runCatching {
-            withTimeout(API_TIMEOUT_MS) {
+            withTimeout(API_TIMEOUT_MS.milliseconds) {
                 val response = apiService.loadCurrentWeatherForLocation(latitude, longitude)
                 handleResponse(response, "lat=$latitude, lon=$longitude", city)
             }
         }.getOrElse { throwable ->
             loggingService.logError(TAG, "Unexpected error during API call for $city", throwable)
-            DataResult.Error(city, throwable.toDataError())
+            DataResult.Error(city, IllegalStateException().toDataError())
         }
     }
 

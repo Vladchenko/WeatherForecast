@@ -1,7 +1,7 @@
 package io.github.vladchenko.weatherforecast.core.utils
 
+import com.google.gson.JsonSyntaxException
 import io.github.vladchenko.weatherforecast.core.data.model.DataError
-import kotlinx.serialization.SerializationException
 import java.io.IOException
 import java.net.ConnectException
 import java.net.SocketTimeoutException
@@ -23,7 +23,7 @@ fun Throwable.toDataError(): DataError {
         is UnknownHostException -> DataError.NetworkError(this)
         is ConnectException -> DataError.NetworkError(this)
         is SSLException -> DataError.NetworkError(this)
-        is SerializationException -> DataError.ParsingError(cause = this)
+        is JsonSyntaxException -> DataError.ParsingError(cause = this)
         is IOException -> DataError.NetworkError(this)
         else -> DataError.UncategorizedError(this)
     }

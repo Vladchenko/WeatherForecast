@@ -1,7 +1,6 @@
 package io.github.vladchenko.weatherforecast.feature.hourlyforecast.data.model
 
 import com.google.gson.annotations.SerializedName
-import kotlinx.serialization.Serializable
 
 /**
  * Data Transfer Object (DTO) representing the hourly weather forecast response from the OpenWeather API.
@@ -13,7 +12,6 @@ import kotlinx.serialization.Serializable
  * @property city Metadata about the city (name, ID, country)
  * @property hourlyForecasts List of weather conditions for each hour
  */
-@Serializable
 data class HourlyWeatherDto(
     @SerializedName("city")
     val city: HourlyCityDto,
@@ -28,7 +26,6 @@ data class HourlyWeatherDto(
  * @property name Name of the city
  * @property country Country code (ISO 3166-1 alpha-2)
  */
-@Serializable
 data class HourlyCityDto(
     @SerializedName("id")
     val id: Long,
@@ -49,7 +46,6 @@ data class HourlyCityDto(
  * @property wind Wind speed and direction ([HourlyWindDto])
  * @property dateText Formatted date-time string (e.g. "2023-10-05 12:00:00")
  */
-@Serializable
 data class HourlyWeatherItemDto(
     @SerializedName("dt")
     val timestamp: Long,
@@ -73,7 +69,6 @@ data class HourlyWeatherItemDto(
  * @property pressure Atmospheric pressure at sea level (hPa)
  * @property humidity Humidity percentage
  */
-@Serializable
 data class HourlyMainDto(
     @SerializedName("temp")
     val temp: Double,
@@ -99,7 +94,6 @@ data class HourlyMainDto(
  * @property description Human-readable weather description
  * @property icon Icon code for UI rendering
  */
-@Serializable
 data class WeatherItemDto(
     @SerializedName("id")
     val id: Long,
@@ -118,7 +112,6 @@ data class WeatherItemDto(
  * @property degrees Wind direction in degrees (meteorological)
  * @property gust Optional wind gust speed in m/s
  */
-@Serializable
 data class HourlyWindDto(
     @SerializedName("speed")
     val speed: Double,
